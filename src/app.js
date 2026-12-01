@@ -2,6 +2,8 @@ import { useState, useEffect } from 'preact/hooks';
 import TimeInput from './components/TimeInput';
 import PeopleSelector from './components/PeopleSelector';
 import Schedule from './components/Schedule';
+import Snow from './components/Snow';
+import { getSeasonalTheme } from './theme';
 
 export const getCurrentTime = () => {
     const now = new Date();
@@ -17,6 +19,8 @@ const App = () => {
     const [scheduleCalculated, setScheduleCalculated] = useState(false);
     const [error, setError] = useState('');
     const [isPwaMode, setIsPwaMode] = useState(false);
+    const [theme] = useState(() => getSeasonalTheme());
+    const isChristmas = theme === 'christmas';
 
     const timeToDate = (time) => {
         if (!/^\d{2}:\d{2}$/.test(time)) return null;
@@ -94,6 +98,15 @@ const App = () => {
         return () => window.removeEventListener('resize', checkPwa);
     }, []);
 
+    // Apply the seasonal theme (CSS variables live on :root)
+    useEffect(() => {
+        if (theme === 'default') {
+            document.documentElement.removeAttribute('data-theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+    }, [theme]);
+
     // Set startTime to current time on client after mount
     useEffect(() => {
         if (!startTime) {
@@ -107,15 +120,16 @@ const App = () => {
     }
 
     // Footer text with current year
-    const footerText = `© 2024 - ${new Date().getFullYear()} Eduardo Almeida`;
+    const footerText = `${isChristmas ? 'Boas Festas 🎅 · ' : ''}© 2024 - ${new Date().getFullYear()} Eduardo Almeida`;
     const footerLink = "https://eduardo.engineer";
 
     return (
         <div className="flex items-center justify-center min-h-screen flex-col pb-safe pt-safe">
-            <div className="container mx-2 md:mx-auto p-6 bg-white shadow-lg rounded-2xl max-w-md w-full overflow-hidden">
-                <h1 className="text-4xl font-extrabold text-center mb-0 text-indigo-700 tracking-tight">🏥 Agendamento</h1>
+            {isChristmas && <Snow />}
+            <div className="container relative mx-2 md:mx-auto p-6 bg-white shadow-lg rounded-2xl max-w-md w-full overflow-hidden">
+                <h1 className="text-4xl font-extrabold text-center mb-0 text-primary-700 tracking-tight">{isChristmas ? '🎄' : '🏥'} Agendamento</h1>
                 <div className="flex justify-end mb-4">
-                    <span className="text-sm text-indigo-600 font-medium tracking-tight pr-1">de turno</span>
+                    <span className="text-sm text-primary-600 font-medium tracking-tight pr-1">de turno</span>
                 </div>
                 {!scheduleCalculated && (
                     <div>

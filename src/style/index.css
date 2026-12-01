@@ -37,3 +37,63 @@ body {
 		margin: 0 2rem;
 	}
 }
+
+/* ---------- Theme colors (RGB channels, consumed by tailwind.config.js) ---------- */
+
+:root {
+	--color-primary-500: 99 102 241;  /* indigo-500 */
+	--color-primary-600: 79 70 229;   /* indigo-600 */
+	--color-primary-700: 67 56 202;   /* indigo-700 */
+	--color-accent-500: 59 130 246;   /* blue-500 */
+	--color-accent-600: 37 99 235;    /* blue-600 */
+}
+
+:root[data-theme="christmas"] {
+	--color-primary-500: 220 38 38;   /* red-600 */
+	--color-primary-600: 185 28 28;   /* red-700 */
+	--color-primary-700: 153 27 27;   /* red-800 */
+	--color-accent-500: 22 163 74;    /* green-600 */
+	--color-accent-600: 21 128 61;    /* green-700 */
+}
+
+/* ---------- Snow (Christmas theme) ---------- */
+
+.snow {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.snowflake {
+	position: absolute;
+	top: 0;
+	color: #94a3b8; /* slate-400: visible on both light and dark backgrounds */
+	line-height: 1;
+	will-change: transform;
+	animation-name: snowfall;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+	.snowflake {
+		color: #e2e8f0; /* slate-200 */
+	}
+}
+
+@keyframes snowfall {
+	from {
+		transform: translate3d(0, -10vh, 0);
+	}
+	to {
+		transform: translate3d(var(--snow-drift, 0), 110vh, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.snow {
+		display: none;
+	}
+}

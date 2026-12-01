@@ -13,8 +13,8 @@ const PeopleSelector = ({ numPeople, handleNumPeopleSelection, disabled }) => {
                             disabled
                                 ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                 : numPeople === number
-                                    ? 'bg-blue-500 text-white'
-                                    : 'bg-gray-300 text-gray-800 hover:bg-blue-600 hover:text-white'
+                                    ? 'bg-accent-500 text-white'
+                                    : 'bg-gray-300 text-gray-800 hover:bg-accent-600 hover:text-white'
                         }`}
                         disabled={disabled}
                         aria-disabled={disabled}

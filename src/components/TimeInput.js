@@ -8,7 +8,7 @@ const TimeButton = ({ label, value, placeholder, onClick }) => (
   <button
     type="button"
     onClick={onClick}
-    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-left shadow-sm transition active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-left shadow-sm transition active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-primary-500"
   >
     <span className="block text-sm font-bold text-gray-600">{label}</span>
     <span className={`mt-1 block text-2xl font-extrabold tracking-tight ${value ? 'text-gray-900' : 'text-gray-400'}`}>
@@ -92,8 +92,8 @@ const TimeInput = ({ startTime, endTime, setStartTime, setEndTime }) => {
               </button>
             </div>
 
-            <div className="mb-3 flex items-center justify-center rounded-xl bg-gray-50 py-3 text-4xl font-extrabold tracking-tight text-indigo-700">
-              <span className={selectedHour && selectedMinute ? 'text-indigo-700' : 'text-gray-300'}>
+            <div className="mb-3 flex items-center justify-center rounded-xl bg-gray-50 py-3 text-4xl font-extrabold tracking-tight text-primary-700">
+              <span className={selectedHour && selectedMinute ? 'text-primary-700' : 'text-gray-300'}>
                 {selectedHour || '--'}:{selectedMinute || '--'}
               </span>
             </div>
@@ -106,7 +106,7 @@ const TimeInput = ({ startTime, endTime, setStartTime, setEndTime }) => {
                     type="button"
                     key={hour}
                     onClick={() => selectTimePart({ hour })}
-                    className={`rounded-full py-2 text-base font-bold ${hour === selectedHour ? 'bg-indigo-600 text-white shadow-sm' : 'bg-gray-100 text-gray-800 active:bg-gray-200'}`}
+                    className={`rounded-full py-2 text-base font-bold ${hour === selectedHour ? 'bg-primary-600 text-white shadow-sm' : 'bg-gray-100 text-gray-800 active:bg-gray-200'}`}
                   >
                     {hour}
                   </button>
@@ -122,7 +122,7 @@ const TimeInput = ({ startTime, endTime, setStartTime, setEndTime }) => {
                     type="button"
                     key={minute}
                     onClick={() => selectTimePart({ minute })}
-                    className={`rounded-full py-3 text-base font-bold ${minute === selectedMinute ? 'bg-indigo-600 text-white shadow-sm' : 'bg-gray-100 text-gray-800 active:bg-gray-200'}`}
+                    className={`rounded-full py-3 text-base font-bold ${minute === selectedMinute ? 'bg-primary-600 text-white shadow-sm' : 'bg-gray-100 text-gray-800 active:bg-gray-200'}`}
                   >
                     {minute}
                   </button>
