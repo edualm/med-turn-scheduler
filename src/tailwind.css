@@ -10,13 +10,35 @@ html, body {
     overflow: hidden;
 }
 
-body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* Height of the fixed footer (text-xs line + vertical padding), excluding the safe area */
+:root {
+    --footer-height: 2rem;
 }
 
-.container {
-    overflow: auto;
-    max-height: 100%;
+/* Full visible viewport; the card is centered in the space above the footer */
+.app-shell {
+    box-sizing: border-box;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding:
+        calc(env(safe-area-inset-top, 0px) + 1rem)
+        calc(env(safe-area-inset-right, 0px) + 1rem)
+        calc(env(safe-area-inset-bottom, 0px) + var(--footer-height) + 0.5rem)
+        calc(env(safe-area-inset-left, 0px) + 1rem);
+}
+
+/* Fixed footer without its own background, so it blends with the page
+   (and Safari tints its toolbar area with the page color, not white) */
+.app-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    line-height: 1rem;
+    padding: 0.5rem 1rem calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
 }

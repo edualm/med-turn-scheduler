@@ -18,7 +18,6 @@ const App = () => {
     const [schedule, setSchedule] = useState([]);
     const [scheduleCalculated, setScheduleCalculated] = useState(false);
     const [error, setError] = useState('');
-    const [isPwaMode, setIsPwaMode] = useState(false);
     const [theme] = useState(() => getSeasonalTheme());
     const isChristmas = theme === 'christmas';
 
@@ -88,16 +87,6 @@ const App = () => {
         // eslint-disable-next-line
     }, [numPeople, startTime, endTime]);
 
-    useEffect(() => {
-        const checkPwa = () => {
-            const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            setIsPwaMode(standalone);
-        };
-        checkPwa();
-        window.addEventListener('resize', checkPwa);
-        return () => window.removeEventListener('resize', checkPwa);
-    }, []);
-
     // Apply the seasonal theme (CSS variables live on :root)
     useEffect(() => {
         if (theme === 'default') {
@@ -124,12 +113,14 @@ const App = () => {
     const footerLink = "https://eduardo.engineer";
 
     return (
-        <div className="flex items-center justify-center min-h-screen flex-col pb-safe pt-safe">
+        <div className="app-shell">
             {isChristmas && <Snow />}
-            <div className="container relative mx-2 md:mx-auto p-6 bg-white shadow-lg rounded-2xl max-w-md w-full overflow-hidden">
-                <h1 className="text-4xl font-extrabold text-center mb-0 text-primary-700 tracking-tight">{isChristmas ? '🎄' : '🏥'} Agendamento</h1>
-                <div className="flex justify-end mb-4">
-                    <span className="text-sm text-primary-600 font-medium tracking-tight pr-1">de turno</span>
+            <div className="relative p-6 bg-white shadow-lg rounded-2xl max-w-md w-full max-h-full overflow-y-auto">
+                <div className="flex justify-center mb-4">
+                    <div className="inline-flex flex-col items-end">
+                        <h1 className="text-4xl font-extrabold mb-0 text-primary-700 tracking-tight">{isChristmas ? '🎄' : '🏥'} Divisão</h1>
+                        <span className="text-sm text-primary-600 font-medium tracking-tight pr-1">de turno</span>
+                    </div>
                 </div>
                 {!scheduleCalculated && (
                     <div>
@@ -161,10 +152,7 @@ const App = () => {
                     </div>
                 )}
             </div>
-            <footer
-                className="fixed bottom-0 left-0 w-full bg-white bg-opacity-90 py-2 text-center text-gray-500 text-xs shadow-inner z-10"
-                style={isPwaMode ? { paddingBottom: 'calc(env(safe-area-inset-bottom, 0.5rem) + 1.5rem)' } : {}}
-            >
+            <footer className="app-footer text-center text-xs text-gray-500 dark:text-gray-400">
                 <a href={footerLink} target="_blank" rel="noopener noreferrer" className="active:opacity-70 focus:underline">{footerText}</a>
             </footer>
         </div>

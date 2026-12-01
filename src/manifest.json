@@ -1,6 +1,6 @@
 {
-  "name": "Agendamento",
-  "short_name": "Agendamento",
+  "name": "Divisão de Turno",
+  "short_name": "Divisão",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
